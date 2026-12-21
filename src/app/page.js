@@ -1,9 +1,11 @@
+/* eslint-disable @next/next/no-img-element */
 "use server";
 
 import LoginButton from "@/components/LoginButton";
 import logo from "../../public/logo.png";
 import landing from "../../public/landing.png";
 import { AiFillFileText, AiFillBulb, AiFillAudio } from "react-icons/ai";
+import Footer from "@/components/footer";
 
 export default async function Home() {
   return (
@@ -116,20 +118,26 @@ export default async function Home() {
               </div>
               <div className='w-full flex flex-col justify-center gap-6 bg-footer-light py-10 px-6'>
                 <div className='gap-4 flex'>
-                  <div className='text-brand-blue text-xl font-semibold mt-1'>93%</div>
+                  <div className='text-brand-blue text-xl font-semibold mt-1'>
+                    93%
+                  </div>
                   <div className='text-base text-brand-gray md:text-xl font-light'>
                     of Summarist members <b>significantly increase</b> reading
                     frequency.
                   </div>
                 </div>
                 <div className='gap-4 flex'>
-                  <div className='text-brand-blue text-xl font-semibold mt-1'>96%</div>
+                  <div className='text-brand-blue text-xl font-semibold mt-1'>
+                    96%
+                  </div>
                   <div className='text-base text-brand-gray md:text-xl font-light'>
                     of Summarist members <b>establish better</b> habits.
                   </div>
                 </div>
                 <div className='gap-4 flex'>
-                  <div className='text-brand-blue text-xl font-semibold mt-1'>90%</div>
+                  <div className='text-brand-blue text-xl font-semibold mt-1'>
+                    90%
+                  </div>
                   <div className='text-base text-brand-gray md:text-xl font-light'>
                     have made <b>significant positive</b> change to their lives.
                   </div>
@@ -139,21 +147,27 @@ export default async function Home() {
             <div className='flex flex-col-reverse md:flex-row gap-8 md:gap-20   mb-8 md:mb-24 last:mb-0'>
               <div className='w-full flex flex-col justify-center gap-6 bg-footer-light py-10 px-6'>
                 <div className='gap-4 flex'>
-                  <div className='text-brand-blue text-xl font-semibold mt-1'>91%</div>
+                  <div className='text-brand-blue text-xl font-semibold mt-1'>
+                    91%
+                  </div>
                   <div className='text-base text-brand-gray md:text-xl font-light'>
                     of Summarist members <b>report feeling more productive</b>{" "}
                     after incorporating the service into their daily routine.
                   </div>
                 </div>
                 <div className='gap-4 flex'>
-                  <div className='text-brand-blue text-xl font-semibold mt-1'>94%</div>
+                  <div className='text-brand-blue text-xl font-semibold mt-1'>
+                    94%
+                  </div>
                   <div className='text-base text-brand-gray md:text-xl font-light'>
                     of Summarist members have <b>noticed an improvement</b> in
                     their overall comprehension and retention of information.
                   </div>
                 </div>
                 <div className='gap-4 flex'>
-                  <div className='text-brand-blue text-xl font-semibold mt-1'>88%</div>
+                  <div className='text-brand-blue text-xl font-semibold mt-1'>
+                    88%
+                  </div>
                   <div className='text-base text-brand-gray md:text-xl font-light'>
                     of Summarist members <b>feel more informed</b> about current
                     events and industry trends since using the platform.
@@ -184,6 +198,19 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <section id='reviews'>
+        <div className='py-10 w-full'>
+          <div className='max-w-267.5 mx-auto px-6'>
+          </div>
+        </div>
+      </section>
+      <section id='numbers'>
+        <div className='py-10 w-full'>
+          <div className='max-w-267.5 mx-auto px-6'>
+          </div>
+        </div>
+      </section>
+      <Footer />
     </main>
   );
 }
