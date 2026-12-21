@@ -6,7 +6,7 @@ import logo from "../../public/logo.png";
 import landing from "../../public/landing.png";
 import { AiFillFileText, AiFillBulb, AiFillAudio } from "react-icons/ai";
 import Footer from "@/components/footer";
-import { FaStar, FaStarHalfAlt  } from "react-icons/fa";
+import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 import { LuCrown } from "react-icons/lu";
 import { BiLeaf } from "react-icons/bi";
 
@@ -204,45 +204,88 @@ export default async function Home() {
       <section id='reviews'>
         <div className='py-10 w-full'>
           <div className='max-w-267.5 mx-auto px-6'>
-            <div className="text-[24px] md:text-[32px] text-brand-navy text-center mb-8 font-bold">What our members say</div>
-            <div className="max-w-150 mx-auto">
-              <div className="bg-brand-tan p-4 mb-8 rounded font-light">
-                <div className="text-brand-navy flex gap-2 mb-2">
+            <div className='text-[24px] md:text-[32px] text-brand-navy text-center mb-8 font-bold'>
+              What our members say
+            </div>
+            <div className='max-w-150 mx-auto'>
+              <div className='bg-brand-tan p-4 mb-8 rounded font-light'>
+                <div className='text-brand-navy flex gap-2 mb-2'>
                   <div>Hannah M.</div>
-                  <div className="flex"><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/></div>
+                  <div className='flex'>
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                  </div>
                 </div>
-                <div className="text-brand-gray tracking-[0.3px] leading-[1.4]">This app has been a game-changer for me! It&apos;s saved me so much time and effort in reading and comprehending books. Highly recommend it to all book lovers.</div>
+                <div className='text-brand-gray tracking-[0.3px] leading-[1.4]'>
+                  This app has been a game-changer for me! It&apos;s saved me so
+                  much time and effort in reading and comprehending books.
+                  Highly recommend it to all book lovers.
+                </div>
               </div>
             </div>
-            <div className="max-w-150 mx-auto">
-              <div className="bg-brand-tan p-4 mb-8 rounded font-light">
-                <div className="text-brand-navy flex gap-2 mb-2">
+            <div className='max-w-150 mx-auto'>
+              <div className='bg-brand-tan p-4 mb-8 rounded font-light'>
+                <div className='text-brand-navy flex gap-2 mb-2'>
                   <div>David B.</div>
-                  <div className="flex"><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/></div>
+                  <div className='flex'>
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                  </div>
                 </div>
-                <div className="text-brand-gray tracking-[0.3px] leading-[1.4]">I love this app! It provides concise and accurate summaries of books in a way that is easy to understand. It&apos;s also very user-friendly and intuitive.</div>
+                <div className='text-brand-gray tracking-[0.3px] leading-[1.4]'>
+                  I love this app! It provides concise and accurate summaries of
+                  books in a way that is easy to understand. It&apos;s also very
+                  user-friendly and intuitive.
+                </div>
               </div>
             </div>
-            <div className="max-w-150 mx-auto">
-              <div className="bg-brand-tan p-4 mb-8 rounded font-light">
-                <div className="text-brand-navy flex gap-2 mb-2">
+            <div className='max-w-150 mx-auto'>
+              <div className='bg-brand-tan p-4 mb-8 rounded font-light'>
+                <div className='text-brand-navy flex gap-2 mb-2'>
                   <div>Nathan S.</div>
-                  <div className="flex"><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/></div>
+                  <div className='flex'>
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                  </div>
                 </div>
-                <div className="text-brand-gray tracking-[0.3px] leading-[1.4]">This app is a great way to get the main takeaways from a book without having to read the entire thing. The summaries are well-written and informative. Definitely worth downloading.</div>
+                <div className='text-brand-gray tracking-[0.3px] leading-[1.4]'>
+                  This app is a great way to get the main takeaways from a book
+                  without having to read the entire thing. The summaries are
+                  well-written and informative. Definitely worth downloading.
+                </div>
               </div>
             </div>
-            <div className="max-w-150 mx-auto">
-              <div className="bg-brand-tan p-4 mb-8 rounded font-light">
-                <div className="text-brand-navy flex gap-2 mb-2">
+            <div className='max-w-150 mx-auto'>
+              <div className='bg-brand-tan p-4 mb-8 rounded font-light'>
+                <div className='text-brand-navy flex gap-2 mb-2'>
                   <div>Ryan R.</div>
-                  <div className="flex"><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/><FaStar className="text-brand-blue"/></div>
+                  <div className='flex'>
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                    <FaStar className='text-brand-blue' />
+                  </div>
                 </div>
-                <div className="text-brand-gray tracking-[0.3px] leading-[1.4]">If you&apos;re a busy person who loves reading but doesn&apos;t have the time to read every book in full, this app is for you! The summaries are thorough and provide a great overview of the book&apos;s content.</div>
+                <div className='text-brand-gray tracking-[0.3px] leading-[1.4]'>
+                  If you&apos;re a busy person who loves reading but
+                  doesn&apos;t have the time to read every book in full, this
+                  app is for you! The summaries are thorough and provide a great
+                  overview of the book&apos;s content.
+                </div>
               </div>
             </div>
           </div>
-          <div className="flex justify-center">
+          <div className='flex justify-center'>
             <LoginButton />
           </div>
         </div>
@@ -250,24 +293,48 @@ export default async function Home() {
       <section id='numbers'>
         <div className='py-10 w-full'>
           <div className='max-w-267.5 mx-auto px-6'>
-            <div className="text-[24px] md:text-[32px] text-brand-navy text-center mb-8 font-bold">Start growing with Summarist now</div>
-            <div className="gap-6 grid-cols-1">
-              <div className="bg-[#d7e9ff] flex flex-col items-center text-center pt-6 px-6 pb-10 rounded-xl mb-6">
-                <div className="flex items-center h-15 gap-1"><LuCrown className="text-brand-blue w-12 h-12"/></div>
-                <div className="text-[32px] md:text-[40px] text-brand-navy font-semibold mb-4">3 Million</div>
-                <div className="text-sm font-light text-brand-gray">Downloads on all platforms</div>
+            <div className='text-[24px] md:text-[32px] text-brand-navy text-center mb-8 font-bold'>
+              Start growing with Summarist now
+            </div>
+            <div className='flex grid gap-6 grid-rows-1 md:grid-cols-3'>
+              <div className='bg-[#d7e9ff] flex flex-col items-center text-center pt-6 px-6 pb-10 rounded-xl w-full '>
+                <div className='flex items-center h-15 gap-1'>
+                  <LuCrown className='text-brand-blue w-12 h-12' />
+                </div>
+                <div className='text-[32px] md:text-[40px] text-brand-navy font-semibold mb-4'>
+                  3 Million
+                </div>
+                <div className='text-sm font-light text-brand-gray'>
+                  Downloads on all platforms
+                </div>
                 <div></div>
               </div>
-              <div className="bg-[#d7e9ff] flex flex-col items-center text-center pt-6 px-6 pb-10 rounded-xl mb-6">
-                <div className="flex items-center h-15 gap-1"><FaStar className="text-brand-blue w-5 h-5"/><FaStar className="text-brand-blue w-5 h-5"/><FaStar className="text-brand-blue w-5 h-5"/><FaStar className="text-brand-blue w-5 h-5"/><FaStarHalfAlt className="text-brand-blue w-5 h-5"/></div>
-                <div className="text-[32px] md:text-[40px] text-brand-navy font-semibold mb-4">4.5 Stars</div>
-                <div className="text-sm font-light text-brand-gray">Average ratings on iOS and Google Play</div>
+              <div className='bg-[#d7e9ff] flex flex-col items-center text-center pt-6 px-6 pb-10 rounded-xl w-full'>
+                <div className='flex items-center h-15 gap-1'>
+                  <FaStar className='text-brand-blue w-5 h-5' />
+                  <FaStar className='text-brand-blue w-5 h-5' />
+                  <FaStar className='text-brand-blue w-5 h-5' />
+                  <FaStar className='text-brand-blue w-5 h-5' />
+                  <FaStarHalfAlt className='text-brand-blue w-5 h-5' />
+                </div>
+                <div className='text-[32px] md:text-[40px] text-brand-navy font-semibold mb-4'>
+                  4.5 Stars
+                </div>
+                <div className='text-sm font-light text-brand-gray'>
+                  Average ratings on iOS and Google Play
+                </div>
                 <div></div>
               </div>
-              <div className="bg-[#d7e9ff] flex flex-col items-center text-center pt-6 px-6 pb-10 rounded-xl">
-                <div className="flex items-center h-15 gap-1"><BiLeaf className="text-brand-blue w-12 h-12"/></div>
-                <div className="text-[32px] md:text-[40px] text-brand-navy font-semibold mb-4">97%</div>
-                <div className="text-sm font-light text-brand-gray">Of Summarist members create a better reading habit</div>
+              <div className='bg-[#d7e9ff] flex flex-col items-center text-center pt-6 px-6 pb-10 rounded-xl w-full'>
+                <div className='flex items-center h-15 gap-1'>
+                  <BiLeaf className='text-brand-blue w-12 h-12' />
+                </div>
+                <div className='text-[32px] md:text-[40px] text-brand-navy font-semibold mb-4'>
+                  97%
+                </div>
+                <div className='text-sm font-light text-brand-gray'>
+                  Of Summarist members create a better reading habit
+                </div>
                 <div></div>
               </div>
             </div>
