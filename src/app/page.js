@@ -295,7 +295,7 @@ export default async function Home() {
             <div className='text-[24px] md:text-[32px] text-brand-navy text-center mb-8 font-bold'>
               Start growing with Summarist now
             </div>
-            <div className='flex grid gap-6 grid-rows-1 md:grid-cols-3'>
+            <div className='flex gap-6 grid-rows-1 md:grid-cols-3'>
               <div className='bg-[#d7e9ff] flex flex-col items-center text-center pt-6 px-6 pb-10 rounded-xl w-full '>
                 <div className='flex items-center h-15 gap-1'>
                   <LuCrown className='text-brand-blue w-12 h-12' />

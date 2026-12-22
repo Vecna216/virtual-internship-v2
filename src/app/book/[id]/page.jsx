@@ -7,6 +7,7 @@ import { FaMicrophone, FaReadme } from "react-icons/fa";
 import { HiLightBulb } from "react-icons/hi";
 import BookmarkToggle from "@/components/Bookmark";
 import BookHighlightSkeleton from "@/components/BookHighlightSkeleton";
+import Link from "next/link";
 
 export default function BookDetailsPage({ params }) {
   const { id } = use(params);
@@ -16,7 +17,7 @@ export default function BookDetailsPage({ params }) {
   useEffect(() => {
     async function fetchBook() {
       const res = await fetch(
-        `https://us-central1-summaristt.cloudfunctions.net/getBook?id=${id}`
+        `https://us-central1-summaristt.cloudfunctions.net/getBook?id=${id}`,
       );
       const data = await res.json();
       setBook(data);
@@ -30,7 +31,7 @@ export default function BookDetailsPage({ params }) {
       const mins = Math.floor(seconds / 60);
       const secs = Math.floor(seconds % 60);
       setDuration(
-        `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`
+        `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`,
       );
     }
   };
@@ -38,87 +39,87 @@ export default function BookDetailsPage({ params }) {
   if (!book) return <BookHighlightSkeleton />;
 
   return (
-    <div className="relative flex flex-col ml-0 w-full md:ml-50 md:w-[calc(100%-200px)] transition-all duration-300">
+    <div className='relative flex flex-col ml-0 w-full md:ml-50 md:w-[calc(100%-200px)] transition-all duration-300'>
       <Searchbar />
-      <div className="max-w-267.5 w-full mx-auto px-6">
+      <div className='max-w-267.5 w-full mx-auto px-6'>
         {book.audioLink && (
           <audio
             src={book.audioLink}
-            preload="metadata"
+            preload='metadata'
             onLoadedMetadata={handleLoadedMetadata}
           />
         )}
-        <div className="py-10 w-full">
-          <div className="flex gap-4">
-            <div className="w-full">
-              <div className="text-[32px] font-semibold text-brand-navy mb-4">
+        <div className='py-10 w-full'>
+          <div className='flex gap-4'>
+            <div className='w-full'>
+              <div className='text-[32px] font-semibold text-brand-navy mb-4'>
                 {book.title}
               </div>
-              <div className="font-semibold text-brand-navy mb-4">
+              <div className='font-semibold text-brand-navy mb-4'>
                 {book.author}
               </div>
-              <div className="text-xl font-light text-brand-navy mb-4">
+              <div className='text-xl font-light text-brand-navy mb-4'>
                 {book.subTitle}
               </div>
-              <div className="border-y border-[#e1e7ea] py-4 mb-6">
-                <div className="flex flex-wrap max-w-100 gap-y-3">
-                  <div className="flex items-center w-1/2 text-brand-navy font-medium text-sm">
-                    <CiStar className="h-6 w-6 mr-1" />
-                    <span className="mr-1">{book.averageRating}</span>
+              <div className='border-y border-[#e1e7ea] py-4 mb-6'>
+                <div className='flex flex-wrap max-w-100 gap-y-3'>
+                  <div className='flex items-center w-1/2 text-brand-navy font-medium text-sm'>
+                    <CiStar className='h-6 w-6 mr-1' />
+                    <span className='mr-1'>{book.averageRating}</span>
                     <span>({book.totalRating} ratings)</span>
                   </div>
-                  <div className="flex items-center w-1/2 text-brand-navy font-medium text-sm">
-                    <CiClock2 className="h-6 w-6 mr-1" />
+                  <div className='flex items-center w-1/2 text-brand-navy font-medium text-sm'>
+                    <CiClock2 className='h-6 w-6 mr-1' />
                     <span>{duration || "--:--"}</span>
                   </div>
-                  <div className="flex items-center w-1/2 text-brand-navy font-medium text-sm">
-                    <FaMicrophone className="h-6 w-6 mr-1" />
+                  <div className='flex items-center w-1/2 text-brand-navy font-medium text-sm'>
+                    <FaMicrophone className='h-6 w-6 mr-1' />
                     <div>{book.type}</div>
                   </div>
-                  <div className="flex items-center w-1/2 text-brand-navy font-medium text-sm">
-                    <HiLightBulb className="h-6 w-6 mr-1" />
+                  <div className='flex items-center w-1/2 text-brand-navy font-medium text-sm'>
+                    <HiLightBulb className='h-6 w-6 mr-1' />
                     <div>{book.keyIdeas} Key ideas</div>
                   </div>
                 </div>
               </div>
-              <div className="flex gap-4 mb-6">
-                <button className="flex items-center justify-center w-36 h-12 bg-brand-navy text-white text-base rounded cursor-pointer gap-2 transition-opacity duration-200 hover:opacity-80">
+              <div className='flex gap-4 mb-6'>
+                <Link href={`/player/${id}`} className="flex items-center justify-center w-36 h-12 bg-brand-navy text-white text-base rounded cursor-pointer gap-2 transition-opacity duration-200 hover:opacity-80">
                   <FaReadme />
                   <div>Read</div>
-                </button>
-                <button className="flex items-center justify-center w-36 h-12 bg-brand-navy text-white text-base rounded cursor-pointer gap-2 transition-opacity duration-200 hover:opacity-80">
+                </Link>
+                <Link href={`/player/${id}`} className="flex items-center justify-center w-36 h-12 bg-brand-navy text-white text-base rounded cursor-pointer gap-2 transition-opacity duration-200 hover:opacity-80">
                   <FaMicrophone />
                   <div>Listen</div>
-                </button>
+                </Link>
               </div>
-              <div className="mb-10">
+              <div className='mb-10'>
                 <BookmarkToggle />
               </div>
-              <div className="text-lg text-brand-navy mb-4 font-semibold">
+              <div className='text-lg text-brand-navy mb-4 font-semibold'>
                 What&apos;s it about?
               </div>
-              <div className="flex flex-wrap gap-4 mb-4">
+              <div className='flex flex-wrap gap-4 mb-4'>
                 {book.tags?.map((tag, index) => (
                   <div
                     key={index}
-                    className="bg-footer-light px-4 h-12 flex items-center cursor-not-allowed text-brand-navy font-medium rounded"
+                    className='bg-footer-light px-4 h-12 flex items-center cursor-not-allowed text-brand-navy font-medium rounded'
                   >
                     {tag}
                   </div>
                 ))}
               </div>
-              <div className="leading-normal text-brand-navy mb-6">
+              <div className='leading-normal text-brand-navy mb-6'>
                 {book.bookDescription}
               </div>
-              <div className="text-lg font-semibold text-brand-navy mb-4">
+              <div className='text-lg font-semibold text-brand-navy mb-4'>
                 About the author
               </div>
-              <div className="leading-normal text-brand-navy">
+              <div className='leading-normal text-brand-navy'>
                 {book.authorDescription}
               </div>
             </div>
             <div>
-              <figure className="w-75 h-75 min-w-75">
+              <figure className='w-75 h-75 min-w-75'>
                 <img src={book.imageLink} alt={book.title} />
               </figure>
             </div>
