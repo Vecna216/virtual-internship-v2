@@ -9,6 +9,7 @@ import Footer from "@/components/footer";
 import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 import { LuCrown } from "react-icons/lu";
 import { BiLeaf } from "react-icons/bi";
+import LoginLink from "@/components/loginLink";
 
 export default async function Home() {
   return (
@@ -19,9 +20,7 @@ export default async function Home() {
             <img src={logo.src} className='w-full h-full' alt='' />
           </figure>
           <ul className='flex gap-6'>
-            <li className='cursor-pointer hover:text-brand-lightgreen text-brand-navy transition-colors duration-100'>
-              Login
-            </li>
+            <LoginButton variant="nav" />
             <li className='text-brand-navy cursor-not-allowed hidden sm:block'>
               About
             </li>

@@ -13,16 +13,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export default function RootLayout({ children }) {
+export default function DashboardLayout({ children }) {
   return (
     <div className="flex min-h-screen">
-      <body className="min-h-full flex flex-col">
-        <StoreProvider>
-          <Auth />
-          <Sidebar />
-          {children}
-        </StoreProvider>
-      </body>
+      <Sidebar />
+      {children}
     </div>
   );
 }
