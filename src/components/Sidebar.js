@@ -15,7 +15,7 @@ import { IoIosSearch } from "react-icons/io";
 import { GoGear } from "react-icons/go";
 import { LuCircleHelp } from "react-icons/lu";
 
-const Sidebar = () => {
+const Sidebar = ({ className = "h-full" }) => {
   const [user, setUser] = useState(null);
   const dispatch = useDispatch();
 
@@ -46,14 +46,14 @@ const Sidebar = () => {
       )}
 
       <div
-        className={`bg-footer-light w-[80%] md:w-50 fixed top-0 left-0 h-full z-1000 transition-all duration-300 ease-in-out ${
+        className={`bg-footer-light w-[80%] md:w-50 fixed top-0 left-0 z-1000 ${className} transition-all duration-300 ease-in-out ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         }`}
       >
         <div className="flex items-center justify-center h-15 pt-4 max-w-40 mx-auto">
           <img src={logo.src}></img>
         </div>
-        <div className="flex flex-col justify-between h-[calc(100vh-60px)] pb-5 overflow-y-auto">
+        <div className="flex flex-col justify-between h-[calc(100%-60px)] pb-5 overflow-y-auto">
           <div className="flex-1 mt-10">
             <a
               className="flex items-center text-center h-14 text-brand-navy mb-2 cursor-pointer"
