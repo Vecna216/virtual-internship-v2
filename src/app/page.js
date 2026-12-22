@@ -9,7 +9,7 @@ import Footer from "@/components/footer";
 import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 import { LuCrown } from "react-icons/lu";
 import { BiLeaf } from "react-icons/bi";
-import LoginLink from "@/components/loginLink";
+
 
 export default async function Home() {
   return (
