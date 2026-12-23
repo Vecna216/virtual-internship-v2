@@ -79,8 +79,8 @@ const Searchbar = () => {
               placeholder="Search for books"
               className="h-10 w-full rounded-lg border-2 border-[#e1e7ea] bg-footer-light pl-4 pr-12 text-[#042330] outline-none transition-colors focus:border-brand-navy"
             />
-            <div className="pointer-events-none absolute right-0 top-0 flex h-full items-center border-l-2 border-[#e1e7ea] px-3">
-              <CiSearch className="h-6 w-6 fill-brand-navy" />
+            <div className="pointer-events-none absolute right-0 top-0 flex h-full items-center border-l-2 transition-colors focus:border-brand-navy border-[#e1e7ea] px-3">
+              <CiSearch className="h-6 w-6 fill-brand-navy " />
             </div>
             {isOpen && (
               <div className="absolute left-0 top-12 z-20 max-h-80 w-full overflow-y-auto rounded-lg border border-[#e1e7ea] bg-white shadow-lg">
