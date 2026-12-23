@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Open } from "@/features/modal/modalSlice";
 import { auth, db } from "@/components/Firebase";
 import { onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
+import { collection, query, where, onSnapshot } from "firebase/firestore";
 import Searchbar from "@/components/searchbar";
 import { CiStar, CiClock2 } from "react-icons/ci";
 import { FaMicrophone, FaReadme } from "react-icons/fa";
@@ -24,6 +24,7 @@ export default function BookDetailsPage({ params }) {
   const [duration, setDuration] = useState(null);
   const [user, setUser] = useState(null);
   const [isSubscribed, setIsSubscribed] = useState(false);
+  const [checkingSub, setCheckingSub] = useState(true);
 
   useEffect(() => {
     async function fetchBook() {
@@ -37,21 +38,48 @@ export default function BookDetailsPage({ params }) {
   }, [id]);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+    let unsubscribeSub = null;
+
+    const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
+
+      if (unsubscribeSub) {
+        unsubscribeSub();
+        unsubscribeSub = null;
+      }
+
       if (currentUser) {
-        const userSnap = await getDoc(doc(db, "users", currentUser.uid));
-        if (userSnap.exists() && userSnap.data().isSubscribed) {
-          setIsSubscribed(true);
-        } else {
-          setIsSubscribed(false);
-        }
+        setCheckingSub(true);
+        const subsRef = collection(
+          db,
+          "customers",
+          currentUser.uid,
+          "subscriptions"
+        );
+        const q = query(subsRef, where("status", "in", ["trialing", "active"]));
+
+        unsubscribeSub = onSnapshot(
+          q,
+          (snapshot) => {
+            setIsSubscribed(!snapshot.empty);
+            setCheckingSub(false);
+          },
+          (error) => {
+            console.error("Error checking subscription:", error);
+            setIsSubscribed(false);
+            setCheckingSub(false);
+          }
+        );
       } else {
         setIsSubscribed(false);
+        setCheckingSub(false);
       }
     });
 
-    return () => unsubscribe();
+    return () => {
+      unsubscribeAuth();
+      if (unsubscribeSub) unsubscribeSub();
+    };
   }, []);
 
   const handleLoadedMetadata = (e) => {
@@ -72,14 +100,13 @@ export default function BookDetailsPage({ params }) {
       dispatch(Open());
       return;
     }
-    if (isSubscribed) {
+
+    if (checkingSub) return;
+
+    if (isSubscribed || !book.subscriptionRequired) {
       router.push(`/player/${id}`);
-      return;
-    }
-    if (book.subscriptionRequired) {
-      router.push("/choose-plan");
     } else {
-      router.push(`/player/${id}`);
+      router.push("/choose-plan");
     }
   };
 

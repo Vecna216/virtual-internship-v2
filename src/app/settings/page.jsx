@@ -2,12 +2,15 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import { useSelector } from "react-redux";
+import Link from "next/link";
 import Searchbar from "@/components/searchbar";
 import LoginButton from "@/components/LoginButton";
 import login from "../../../public/login.png";
 
 const Page = () => {
   const { user, loading } = useSelector((state) => state.user);
+
+  const isBasic = !user?.subscriptionStatus || user.subscriptionStatus === "Basic";
 
   return (
     <div className="w-full ml-0 md:ml-50 md:w-[calc(100%-200px)] flex flex-col">
@@ -38,9 +41,15 @@ const Page = () => {
                 <div className="text-lg font-bold text-brand-navy">
                   Your Subscription Status
                 </div>
-                <div className="text-brand-navy">
+                <div className="text-brand-navy mb-2">
                   {user.subscriptionStatus || "Basic"}
                 </div>
+                <Link
+                  href="/choose-plan"
+                  className="bg-brand-green hover:bg-brand-green text-white font-medium px-6 py-2.5 rounded transition-colors duration-200"
+                >
+                  {isBasic ? "Upgrade to Premium" : "Change Subscription"}
+                </Link>
               </div>
               <div className="flex flex-col items-start gap-2 mb-8 border-b border-[#e1e7ea] pb-6">
                 <div className="text-lg font-bold text-brand-navy">Email</div>

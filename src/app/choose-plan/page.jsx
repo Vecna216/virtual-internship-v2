@@ -8,10 +8,42 @@ import { RiPlantFill } from "react-icons/ri";
 import { FaHandshake } from "react-icons/fa";
 import { useDispatch } from "react-redux";
 import { Open } from "../../features/modal/modalSlice";
+import { getAuth } from "firebase/auth";
+import { getCheckoutUrl } from "../../components/stripePayment";
+
+const PRICE_IDS = {
+  yearly: "price_1UpxNTC8eWttpV3Qubqc859u",
+  monthly: "price_1UpxL8C8eWttpV3QmaSbnYGs",
+};
 
 const Page = () => {
   const [selectedPlan, setSelectedPlan] = useState("yearly");
+  const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
+
+  const handleSubscribe = async () => {
+    const auth = getAuth();
+
+    if (!auth.currentUser) {
+      dispatch(
+        Open({
+          isSubscribing: true,
+          selectedPlan: selectedPlan,
+        })
+      );
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const priceId = PRICE_IDS[selectedPlan];
+      const checkoutUrl = await getCheckoutUrl(priceId);
+      window.location.assign(checkoutUrl);
+    } catch (error) {
+      console.error("Failed to start Stripe checkout:", error);
+      setLoading(false);
+    }
+  };
 
   return (
     <div className='w-full relative flex flex-col'>
@@ -82,7 +114,7 @@ const Page = () => {
                   Premium Plus Yearly
                 </div>
                 <div className='text-2xl font-bold text-brand-navy my-1'>
-                  $99.99/year
+                  $35.00/year
                 </div>
                 <div className='text-sm text-gray-500'>
                   7-day free trial included
@@ -112,23 +144,19 @@ const Page = () => {
                   Premium Monthly
                 </div>
                 <div className='text-2xl font-bold text-brand-navy my-1'>
-                  $9.99/month
+                  $8.00/month
                 </div>
                 <div className='text-sm text-gray-500'>No trial included</div>
               </div>
             </div>
             <button
-              onClick={() =>
-                dispatch(
-                  Open({
-                    isSubscribing: true,
-                    selectedPlan: selectedPlan,
-                  }),
-                )
-              }
-              className='max-w-75 flex items-center w-full mx-auto mt-8 bg-brand-lightgreen h-10 text-brand-navy justify-center hover:bg-brand-green active:translate-y-px transition-transform cursor-pointer'
+              onClick={handleSubscribe}
+              disabled={loading}
+              className='max-w-75 flex items-center w-full mx-auto mt-8 bg-brand-lightgreen h-10 text-brand-navy justify-center hover:bg-brand-green active:translate-y-px transition-transform cursor-pointer disabled:opacity-50'
             >
-              {selectedPlan === "yearly"
+              {loading
+                ? "Loading checkout..."
+                : selectedPlan === "yearly"
                 ? "Start your free 7-day trial"
                 : "Start your first month"}
             </button>
