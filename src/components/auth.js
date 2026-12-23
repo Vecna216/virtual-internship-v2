@@ -175,6 +175,7 @@ export default function Auth() {
               required
               placeholder="Email Address"
               value={email}
+              autoComplete="email"
               onChange={(e) => setEmail(e.target.value)}
             />
             <input
@@ -183,6 +184,7 @@ export default function Auth() {
               required
               placeholder="Password"
               value={password}
+              autoComplete="current-password"
               onChange={(e) => setPassword(e.target.value)}
             />
             <button
