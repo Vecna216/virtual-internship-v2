@@ -2,18 +2,28 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   isOpen: false,
-  isAccount: true, // true = Login view, false = Sign Up view
+  isAccount: true,
+  isSidebarOpen: false,
+  isSubscribing: false,
+  selectedPlan: 'yearly',
 };
 
 export const modalSlice = createSlice({
   name: 'modal',
   initialState,
   reducers: {
-    Open: (state) => {
+    Open: (state, action) => {
       state.isOpen = true;
+      if (action.payload?.isSubscribing) {
+        state.isSubscribing = true;
+        state.selectedPlan = action.payload.selectedPlan || 'yearly';
+      } else {
+        state.isSubscribing = false;
+      }
     },
     Close: (state) => {
       state.isOpen = false;
+      state.isSubscribing = false;
     },
     YesAccount: (state) => {
       state.isAccount = true;
@@ -30,5 +40,13 @@ export const modalSlice = createSlice({
   },
 });
 
-export const { Open, Close, YesAccount, NoAccount, toggleSidebar, closeSidebar } = modalSlice.actions;
+export const {
+  Open,
+  Close,
+  YesAccount,
+  NoAccount,
+  toggleSidebar,
+  closeSidebar,
+} = modalSlice.actions;
+
 export default modalSlice.reducer;
